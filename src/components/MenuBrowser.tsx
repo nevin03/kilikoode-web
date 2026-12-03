@@ -56,9 +56,7 @@ export default function MenuBrowser({ items }: { items: MenuItem[] }) {
             <button className={styles.chip} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>
               All
             </button>
-            <button className={styles.chip} aria-pressed={filter === "offers"} onClick={() => setFilter("offers")}>
-              Offers
-            </button>
+
           </div>
         </div>
       </div>
@@ -89,7 +87,7 @@ export default function MenuBrowser({ items }: { items: MenuItem[] }) {
           That keeps the menu grid above fully rendered on the server. */}
       <Suspense fallback={null}>
         <DishSheet items={items} />
-      </Suspense>
+      </Suspense>ß
     </>
   );
 }
