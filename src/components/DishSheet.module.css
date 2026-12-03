@@ -1,0 +1,204 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 8, 8, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  z-index: 20;
+}
+
+.scrim.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* phones: a sheet that slides up from the bottom */
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 21;
+  background: var(--card);
+  border-radius: 24px 24px 0 0;
+  max-height: 92svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateY(105%);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.sheet.open {
+  transform: none;
+}
+
+/* bigger screens: a centred dialog that fades and scales in */
+@media (min-width: 720px) {
+  .sheet {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    width: min(640px, 92vw);
+    max-height: 88vh;
+    border-radius: 24px;
+    transform: translate(-50%, -46%) scale(0.96);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+    pointer-events: none;
+  }
+  .sheet.open {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .grab {
+    display: none;
+  }
+}
+
+.grab {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.7);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  margin: 0 auto;
+  z-index: 3;
+}
+
+.round {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1b1513;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  z-index: 3;
+}
+
+.close {
+  top: 14px;
+  right: 14px;
+}
+
+/* ---------- photos ---------- */
+.gallery {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  aspect-ratio: 4 / 3;
+  background: var(--soft);
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.slideImg {
+  object-fit: cover;
+}
+
+.prev,
+.next {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.prev {
+  left: 12px;
+}
+
+.next {
+  right: 12px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 6px 9px;
+  border-radius: 999px;
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  transition: width 0.25s, background 0.25s;
+}
+
+.dots i.dotOn {
+  width: 20px;
+  background: #fff;
+}
+
+/* ---------- text ---------- */
+.info {
+  padding: 20px clamp(18px, 4vw, 28px) 28px;
+  display: grid;
+  gap: 12px;
+}
+
+.info h2 {
+  font: 700 clamp(26px, 5vw, 34px) / 1.1 var(--display);
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.priceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.save {
+  background: var(--green-soft);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.info h4 {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.desc {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+}
